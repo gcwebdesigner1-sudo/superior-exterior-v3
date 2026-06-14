@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superior Exterior Cleanings — Premium Pressure Washing Washington</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#050505;
+  --dark:#0C0C0F;
+  --teal:#06B6D4;
+  --teal2:#0284C7;
+  --white:#F0F0F0;
+  --muted:rgba(240,240,240,.55);
+  --dim:rgba(240,240,240,.28);
+  --glass:rgba(255,255,255,.04);
+  --glass2:rgba(255,255,255,.09);
+  --glow:rgba(6,182,212,.38);
+  --grad:linear-gradient(135deg,#06B6D4,#0284C7);
+  --gradt:linear-gradient(135deg,#38BDF8,#06B6D4);
+  --r:14px;--rs:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;cursor:none}
+
+/* GRAIN */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9000;opacity:.04;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+background-size:200px 200px}
+
+/* CURSOR */
+#cur{position:fixed;top:0;left:0;width:8px;height:8px;background:var(--teal);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference}
+#cur-r{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid rgba(6,182,212,.55);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s}
+body.hov #cur-r{width:58px;height:58px;border-color:var(--teal)}
+
+/* WEBGL */
+#wgl{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(5,5,5,.72);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.05)}
+.logo{font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;color:var(--white);cursor:none}
+.logo em{font-style:normal;color:var(--teal)}
+.nl{display:flex;align-items:center;gap:32px}
+.nl a{font-size:.75rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;cursor:none}
+.nl a:hover{color:var(--teal)}
+.btn-nav{background:var(--grad)!important;color:#fff!important;padding:9px 22px!important;border-radius:var(--rs)!important;box-shadow:0 0 18px var(--glow);transition:box-shadow .2s,transform .15s!important}
+.btn-nav:hover{box-shadow:0 0 30px var(--glow)!important;transform:translateY(-1px)}
+.ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:4px}
+.ham span{display:block;width:22px;height:2px;background:var(--muted);border-radius:2px}
+
+/* HERO */
+#hero{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:64px 24px 0;overflow:hidden}
+.hero-inner{position:relative;z-index:2}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(6,182,212,.3);background:rgba(6,182,212,.06);backdrop-filter:blur(12px);padding:7px 18px;border-radius:100px;font-size:.7rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:32px;opacity:0;animation:fup .6s .3s ease forwards}
+.pill::before{content:'';width:6px;height:6px;background:var(--teal);border-radius:50%;box-shadow:0 0 8px var(--teal);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.htitle{font-family:'Space Grotesk',sans-serif;font-size:clamp(4rem,13vw,10.5rem);font-weight:700;line-height:.88;letter-spacing:-4px;text-transform:uppercase;margin-bottom:28px}
+.hline{overflow:hidden;display:block}
+.hline-in{display:block;transform:translateY(110%);animation:sup .9s cubic-bezier(.16,1,.3,1) forwards}
+.hline:nth-child(1) .hline-in{animation-delay:.45s}
+.hline:nth-child(2) .hline-in{animation-delay:.6s;background:var(--gradt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+@keyframes sup{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes fup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.hsub{font-size:1.05rem;color:var(--muted);max-width:460px;margin:0 auto 38px;line-height:1.75;opacity:0;animation:fup .6s 1s ease forwards}
+.hctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:52px;opacity:0;animation:fup .6s 1.15s ease forwards}
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff;text-decoration:none;padding:16px 38px;border-radius:var(--r);font-size:.88rem;font-weight:600;box-shadow:0 0 28px var(--glow),0 8px 28px rgba(0,0,0,.4);transition:box-shadow .2s,transform .15s;cursor:none;position:relative;overflow:hidden}
+.btn-p::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.14),transparent);pointer-events:none}
+.btn-p:hover{box-shadow:0 0 48px var(--glow),0 10px 36px rgba(0,0,0,.5);transform:translateY(-2px)}
+.btn-g{display:inline-flex;align-items:center;gap:8px;background:var(--glass);color:var(--white);text-decoration:none;padding:16px 38px;border-radius:var(--r);font-size:.88rem;font-weight:500;border:1px solid var(--glass2);backdrop-filter:blur(12px);transition:background .2s,border-color .2s,transform .15s;cursor:none}
+.btn-g:hover{background:rgba(255,255,255,.08);border-color:rgba(6,182,212,.4);transform:translateY(-2px)}
+.htrust{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;opacity:0;animation:fup .6s 1.3s ease forwards}
+.ti{display:flex;align-items:center;gap:7px;font-size:.8rem;color:var(--muted);font-weight:500}
+.ts{width:1px;height:16px;background:rgba(255,255,255,.1)}
+.gld{color:#FFC400;letter-spacing:2px}
+.scrl{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fup .6s 1.6s ease forwards}
+.scrl-ln{width:1px;height:50px;background:linear-gradient(to bottom,var(--teal),transparent);animation:ldrop 2s ease-in-out infinite}
+.scrl-lb{font-size:.6rem;letter-spacing:4px;text-transform:uppercase;color:var(--dim)}
+@keyframes ldrop{0%{opacity:0;transform:scaleY(0);transform-origin:top}50%{opacity:1;transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{opacity:0;transform:scaleY(0);transform-origin:bottom}}
+
+/* STATS BAND */
+.sband{position:relative;z-index:1;background:var(--dark);padding:60px 48px;border-top:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+.sband::before,.sband::after{content:'';position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--teal),transparent)}
+.sband::before{left:0}.sband::after{right:0}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;max-width:900px;margin:0 auto;text-align:center}
+.snum{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700;letter-spacing:-2px;background:var(--gradt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:8px}
+.slbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-weight:600}
+
+/* GENERIC */
+section{position:relative;z-index:1}
+.stag{font-size:.66rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:12px}
+.sh2{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.9rem,4vw,3rem);font-weight:700;letter-spacing:-1px;line-height:1.05;margin-bottom:14px}
+.ssub{font-size:.98rem;color:var(--muted);line-height:1.75;max-width:500px}
+.shead{margin-bottom:52px}
+.shead.c{text-align:center}.shead.c .ssub{margin:0 auto}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .65s ease,transform .65s ease}
+.rv.in{opacity:1;transform:translateY(0)}
+
+/* SERVICES - horizontal drag */
+#services{padding:100px 0;background:var(--black)}
+.svch{padding:0 48px;margin-bottom:44px}
+.svc-track{display:flex;gap:20px;padding:0 48px 24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab}
+.svc-track::-webkit-scrollbar{display:none}
+.svc-track:active{cursor:grabbing}
+.scard{flex:0 0 300px;scroll-snap-align:start;background:var(--glass);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:34px 26px;transition:border-color .3s,box-shadow .3s,transform .3s;cursor:none}
+.scard:hover{border-color:rgba(6,182,212,.35);box-shadow:0 0 40px rgba(6,182,212,.09);transform:translateY(-4px)}
+.sic{width:52px;height:52px;border-radius:12px;background:rgba(6,182,212,.09);border:1px solid rgba(6,182,212,.2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:20px}
+.snm{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:600;margin-bottom:10px}
+.sds{font-size:.87rem;color:var(--muted);line-height:1.75}
+.drag-hint{padding:4px 48px 0;font-size:.7rem;color:var(--dim);letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.darr{animation:arr 1.5s ease-in-out infinite}
+@keyframes arr{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+
+/* BEFORE / AFTER */
+#gallery{padding:100px 48px;background:var(--dark)}
+.ba-wrap{position:relative;width:100%;max-width:820px;margin:0 auto;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r);cursor:ew-resize;user-select:none;-webkit-user-select:none;box-shadow:0 20px 80px rgba(0,0,0,.6);background:#0C0C0F;border:1px solid rgba(255,255,255,.06)}
+.ba-a,.ba-b{position:absolute;inset:0;background-repeat:no-repeat;background-size:200% auto}
+.ba-a{background-position:right center;z-index:1}
+.ba-b{background-position:left center;z-index:2;clip-path:inset(0 50% 0 0)}
+.ba-ln{position:absolute;top:0;bottom:0;left:50%;width:2px;background:linear-gradient(to bottom,transparent,var(--teal),var(--teal2),var(--teal),transparent);transform:translateX(-50%);z-index:3;pointer-events:none}
+.ba-kn{position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);background:rgba(5,5,5,.9);backdrop-filter:blur(10px);border-radius:50%;border:1.5px solid rgba(6,182,212,.55);display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px var(--glow);z-index:4;pointer-events:none}
+.ba-tags{position:absolute;top:14px;left:0;right:0;display:flex;justify-content:space-between;padding:0 16px;z-index:5;pointer-events:none}
+.ba-tg{font-size:.63rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:100px}
+.ba-tg.bf{background:rgba(0,0,0,.6);backdrop-filter:blur(8px);color:var(--muted);border:1px solid rgba(255,255,255,.1)}
+.ba-tg.af{background:rgba(6,182,212,.14);backdrop-filter:blur(8px);color:var(--teal);border:1px solid rgba(6,182,212,.3)}
+
+/* RING STATS */
+#stats{padding:100px 48px;background:var(--black)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:32px;max-width:900px;margin:0 auto}
+.ritem{text-align:center}
+.rwrap{position:relative;width:120px;height:120px;margin:0 auto 18px}
+.rsvg{transform:rotate(-90deg)}
+.rbg{stroke:rgba(255,255,255,.06);fill:none}
+.rfill{fill:none;stroke:url(#rg);stroke-linecap:round;transition:stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1)}
+.rval{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;background:var(--gradt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.rlbl{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:2px;font-weight:600}
+
+/* REVIEWS */
+#reviews{padding:100px 48px;background:var(--dark)}
+.rgds{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;max-width:1050px;margin:0 auto}
+.rcard{background:var(--glass);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:28px;transition:border-color .3s,transform .3s;cursor:none}
+.rcard:hover{border-color:rgba(6,182,212,.25);transform:translateY(-3px)}
+.rstrs{color:#FFC400;letter-spacing:2px;margin-bottom:14px;font-size:.9rem}
+.rtxt{font-size:.88rem;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:18px}
+.raut{font-size:.83rem;font-weight:600}
+.rvia{font-size:.73rem;color:var(--dim);margin-top:3px}
+.rmore{text-align:center;margin-top:44px}
+.rmore a{color:var(--teal);font-size:.88rem;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(6,182,212,.3);padding-bottom:2px;transition:all .2s}
+
+/* SERVICE AREA */
+#area{padding:100px 48px;background:var(--black)}
+.alayout{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;max-width:1050px;margin:0 auto;align-items:start}
+.cities{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.cty{font-size:.8rem;font-weight:600;border:1px solid rgba(255,255,255,.1);border-radius:var(--rs);padding:9px 14px;color:var(--muted);transition:border-color .2s,color .2s;display:flex;align-items:center;gap:6px}
+.cty:hover{border-color:var(--teal);color:var(--teal)}
+.cty::before{content:'→';font-size:.68rem;opacity:.45}
+.mbox{border-radius:var(--r);overflow:hidden;border:1px solid rgba(255,255,255,.07);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.mbox iframe{width:100%;height:360px;border:0;display:block;filter:brightness(.8) contrast(1.1) saturate(.65) hue-rotate(185deg)}
+
+/* CTA */
+#cta{padding:140px 48px;text-align:center;background:var(--dark);position:relative;overflow:hidden}
+#cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 50% 50%,rgba(6,182,212,.08),transparent 65%)}
+.ctabg{position:absolute;inset:0;background-image:linear-gradient(rgba(6,182,212,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(6,182,212,.04) 1px,transparent 1px);background-size:50px 50px;mask-image:radial-gradient(ellipse at 50% 50%,black,transparent 70%)}
+.cey{font-size:.66rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--teal);margin-bottom:16px;position:relative}
+.cth{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.4rem,6vw,5rem);font-weight:700;letter-spacing:-2px;line-height:.95;margin-bottom:20px;position:relative}
+.cth em{font-style:normal;background:var(--gradt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.csub{font-size:1.02rem;color:var(--muted);max-width:440px;margin:0 auto 48px;line-height:1.75;position:relative}
+.cbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+.btn-xl{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff;text-decoration:none;padding:18px 52px;border-radius:14px;font-size:.95rem;font-weight:700;box-shadow:0 0 40px var(--glow),0 12px 40px rgba(0,0,0,.5);transition:box-shadow .2s,transform .15s;cursor:none}
+.btn-xl:hover{box-shadow:0 0 60px var(--glow);transform:translateY(-3px)}
+.btn-gxl{display:inline-flex;align-items:center;gap:8px;background:var(--glass);color:var(--white);text-decoration:none;padding:18px 52px;border-radius:14px;font-size:.95rem;font-weight:500;border:1px solid var(--glass2);backdrop-filter:blur(12px);transition:all .2s;cursor:none}
+.btn-gxl:hover{background:rgba(255,255,255,.08);border-color:rgba(6,182,212,.3);transform:translateY(-3px)}
+
+/* FOOTER */
+footer{background:var(--black);padding:44px;text-align:center;border-top:1px solid rgba(255,255,255,.06)}
+.flogo{font-family:'Space Grotesk',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.flogo em{font-style:normal;color:var(--teal)}
+.finfo{font-size:.82rem;color:var(--dim);line-height:2}
+.finfo a{color:var(--dim);text-decoration:none;transition:color .2s}
+.finfo a:hover{color:var(--teal)}
+
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nl{display:none}
+  .ham{display:flex}
+  #hero,#gallery,#stats,#reviews,#area,#cta{padding-left:20px;padding-right:20px}
+  .svch{padding:0 20px}
+  .svc-track{padding:0 20px 24px}
+  .drag-hint{padding-left:20px}
+  .alayout{grid-template-columns:1fr}
+  .htitle{letter-spacing:-2px}
+  .hctas,.cbtns{flex-direction:column;align-items:center}
+  .htrust{gap:14px}
+  body{cursor:auto}
+  #cur,#cur-r{display:none}
+  .sband{padding:48px 20px}
+}
+</style>
+</head>
+<body>
+<canvas id="wgl"></canvas>
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<nav>
+  <a class="logo" href="#hero">SUPERIOR <em>EXTERIOR</em></a>
+  <button class="ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="nl" id="nl">
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#area">Area</a>
+    <a href="tel:2064953127" class="btn-nav">Call Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="pill">Washington's #1 Pressure Washing</div>
+    <h1 class="htitle">
+      <span class="hline"><span class="hline-in">SUPERIOR</span></span>
+      <span class="hline"><span class="hline-in">EXTERIOR</span></span>
+    </h1>
+    <p class="hsub">Professional exterior cleaning for homes across Greater Seattle. 5-star rated, locally owned, built on honest work.</p>
+    <div class="hctas">
+      <a href="tel:2064953127" class="btn-p">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.86 9.63a19.79 19.79 0 01-3.07-8.67A2 2 0 012.81 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.84a16 16 0 006.29 6.29l1.1-1.1a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        (206) 495-3127
+      </a>
+      <a href="#services" class="btn-g">Our Services <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="htrust">
+      <div class="ti"><span class="gld">★★★★★</span> 5.0 Stars</div>
+      <div class="ts"></div>
+      <div class="ti"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> 35 Google Reviews</div>
+      <div class="ts"></div>
+      <div class="ti"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Licensed &amp; Insured</div>
+    </div>
+  </div>
+  <div class="scrl"><span class="scrl-lb">Scroll</span><div class="scrl-ln"></div></div>
+</section>
+
+<!-- STATS BAND -->
+<div class="sband">
+  <div class="sgrid">
+    <div class="rv"><div class="snum"><span class="cnt" data-t="5" data-d="1">0</span>★</div><div class="slbl">Google Rating</div></div>
+    <div class="rv"><div class="snum"><span class="cnt" data-t="35">0</span>+</div><div class="slbl">5-Star Reviews</div></div>
+    <div class="rv"><div class="snum"><span class="cnt" data-t="100">0</span>%</div><div class="slbl">Satisfaction</div></div>
+    <div class="rv"><div class="snum">Next</div><div class="slbl">Day Service</div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="svch rv shead"><span class="stag">What We Do</span><h2 class="sh2">Our Services</h2><p class="ssub">Full-service exterior cleaning for every surface on your property — done right the first time.</p></div>
+  <div class="svc-track" id="svcT">
+    <div class="scard"><div class="sic">🏠</div><div class="snm">House Washing</div><div class="sds">Full exterior house washing removing dirt, mold, mildew, and grime from all siding types — vinyl, wood, stucco, and more.</div></div>
+    <div class="scard"><div class="sic">🚗</div><div class="snm">Driveway & Concrete</div><div class="sds">High-pressure concrete cleaning that blasts away oil stains, algae, moss, and years of buildup from any surface.</div></div>
+    <div class="scard"><div class="sic">🍃</div><div class="snm">Gutter Cleaning</div><div class="sds">Complete gutter cleaning and flush-out to remove debris and buildup — restoring proper drainage and protecting your foundation.</div></div>
+    <div class="scard"><div class="sic">☀️</div><div class="snm">Solar Panel Cleaning</div><div class="sds">Careful solar panel cleaning that removes dust and buildup to maximize energy output and protect your investment.</div></div>
+    <div class="scard"><div class="sic">🪵</div><div class="snm">Deck & Patio</div><div class="sds">Revive outdoor living spaces with a deep clean lifting embedded dirt, moss, and staining from wood, composite, and stone.</div></div>
+  </div>
+  <div class="drag-hint rv"><span class="darr">→</span> Drag to explore</div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section id="gallery">
+  <div style="max-width:820px;margin:0 auto">
+    <div class="shead c rv"><span class="stag">The Proof</span><h2 class="sh2">Before &amp; After</h2><p class="ssub">Drag the handle to reveal the transformation.</p></div>
+  </div>
+  <div class="ba-wrap rv" id="ba1">
+    <div class="ba-tags"><span class="ba-tg bf">Before</span><span class="ba-tg af">After</span></div>
+    <div class="ba-a" id="ba1a"></div>
+    <div class="ba-b" id="ba1b"></div>
+    <div class="ba-ln" id="ba1l"></div>
+    <div class="ba-kn" id="ba1k">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2.5" stroke-linecap="round">
+        <polyline points="15 18 9 12 15 6"/><polyline points="9 18 15 12 9 6" transform="translate(6,0)"/>
+      </svg>
+    </div>
+  </div>
+  <p style="text-align:center;margin-top:28px" class="rv"><a href="https://www.google.com/maps/place/Superior+Exterior+Cleanings" target="_blank" rel="noopener" style="color:var(--teal);font-size:.86rem;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(6,182,212,.3);padding-bottom:2px">View all photos on Google ↗</a></p>
+</section>
+
+<!-- RING STATS -->
+<section id="stats">
+  <div style="max-width:900px;margin:0 auto">
+    <div class="shead c rv"><span class="stag">By the Numbers</span><h2 class="sh2">Why Choose Us</h2></div>
+    <div class="rgrid">
+      <div class="ritem rv">
+        <div class="rwrap">
+          <svg class="rsvg" width="120" height="120" viewBox="0 0 120 120">
+            <defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>
+            <circle class="rbg" cx="60" cy="60" r="50" stroke-width="6"/>
+            <circle class="rfill" cx="60" cy="60" r="50" stroke-width="6" stroke-dasharray="314" stroke-dashoffset="314" data-pct="100"/>
+          </svg>
+          <div class="rval">5.0★</div>
+        </div>
+        <div class="rlbl">Google Rating</div>
+      </div>
+      <div class="ritem rv" style="transition-delay:.08s">
+        <div class="rwrap">
+          <svg class="rsvg" width="120" height="120" viewBox="0 0 120 120">
+            <circle class="rbg" cx="60" cy="60" r="50" stroke-width="6"/>
+            <circle class="rfill" cx="60" cy="60" r="50" stroke-width="6" stroke-dasharray="314" stroke-dashoffset="314" data-pct="100"/>
+          </svg>
+          <div class="rval">100%</div>
+        </div>
+        <div class="rlbl">Satisfaction</div>
+      </div>
+      <div class="ritem rv" style="transition-delay:.16s">
+        <div class="rwrap">
+          <svg class="rsvg" width="120" height="120" viewBox="0 0 120 120">
+            <circle class="rbg" cx="60" cy="60" r="50" stroke-width="6"/>
+            <circle class="rfill" cx="60" cy="60" r="50" stroke-width="6" stroke-dasharray="314" stroke-dashoffset="314" data-pct="92"/>
+          </svg>
+          <div class="rval">Next</div>
+        </div>
+        <div class="rlbl">Day Service</div>
+      </div>
+      <div class="ritem rv" style="transition-delay:.24s">
+        <div class="rwrap">
+          <svg class="rsvg" width="120" height="120" viewBox="0 0 120 120">
+            <circle class="rbg" cx="60" cy="60" r="50" stroke-width="6"/>
+            <circle class="rfill" cx="60" cy="60" r="50" stroke-width="6" stroke-dasharray="314" stroke-dashoffset="314" data-pct="35"/>
+          </svg>
+          <div class="rval">35+</div>
+        </div>
+        <div class="rlbl">Reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div style="max-width:1050px;margin:0 auto">
+    <div class="shead c rv"><span class="stag">What Clients Say</span><h2 class="sh2">Google Reviews</h2></div>
+    <div class="rgds">
+      <div class="rcard rv"><div class="rstrs">★★★★★</div><p class="rtxt">"Communication, honest hard work, and exceptional results — this company really stands out. Their professionalism and knowledge made the whole experience easy."</p><div class="raut">Tal B.</div><div class="rvia">via Google</div></div>
+      <div class="rcard rv" style="transition-delay:.09s"><div class="rstrs">★★★★★</div><p class="rtxt">"We had our house, driveway, patio, and gutters cleaned. Our house looks absolutely amazing. Can't thank you enough for the great work and service!"</p><div class="raut">Shirley W.</div><div class="rvia">via Google</div></div>
+      <div class="rcard rv" style="transition-delay:.18s"><div class="rstrs">★★★★★</div><p class="rtxt">"Next day service, a solid quote, and the job was 100% complete. They cleaned up after themselves and left everything spotless. Highly recommend."</p><div class="raut">Harold T.</div><div class="rvia">via Google</div></div>
+    </div>
+    <div class="rmore rv"><a href="https://www.google.com/maps/place/Superior+Exterior+Cleanings" target="_blank" rel="noopener">See all 35 reviews on Google ↗</a></div>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section id="area">
+  <div class="alayout">
+    <div class="rv">
+      <span class="stag">Where We Serve</span>
+      <h2 class="sh2">Service Area</h2>
+      <p class="ssub" style="margin-bottom:26px">Serving homes and businesses across Greater Seattle and the Puget Sound region.</p>
+      <div class="cities">
+        <div class="cty">Seattle</div><div class="cty">Renton</div><div class="cty">Kent</div>
+        <div class="cty">Bellevue</div><div class="cty">Auburn</div><div class="cty">Federal Way</div>
+        <div class="cty">Tacoma</div><div class="cty">Covington</div><div class="cty">Maple Valley</div>
+        <div class="cty">+More</div>
+      </div>
+    </div>
+    <div class="mbox rv">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d173423.66876799!2d-122.43539!3d47.51369!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54906a87b3375ffd%3A0x47b8cc79533d3d89!2sSuperior%20Exterior%20Cleanings!5e0!3m2!1sen!2sus!4v1718000000000!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div id="cta">
+  <div class="ctabg"></div>
+  <p class="cey rv">Get Started Today</p>
+  <h2 class="cth rv">Ready for a <em>Spotless</em> Home?</h2>
+  <p class="csub rv">Licensed &amp; insured · Washington State · Same-week availability</p>
+  <div class="cbtns rv">
+    <a href="#" class="btn-xl">Book a Free Quote</a>
+    <a href="tel:2064953127" class="btn-gxl">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.86 9.63a19.79 19.79 0 01-3.07-8.67A2 2 0 012.81 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.84a16 16 0 006.29 6.29l1.1-1.1a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      (206) 495-3127
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="flogo">Superior <em>Exterior</em> Cleanings</div>
+  <div class="finfo"><a href="tel:2064953127">(206) 495-3127</a> &nbsp;·&nbsp; Washington State &nbsp;·&nbsp; Opens 9 AM<br><span style="font-size:.76rem">© 2025 Superior Exterior Cleanings · All rights reserved</span></div>
+</footer>
+
+<script>
+/* THREE.JS — 3D FLOATING WATER DROPS */
+(function(){
+  const canvas = document.getElementById('wgl');
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setClearColor(0x000000,0);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 100);
+  camera.position.z = 5;
+  function resize(){ renderer.setSize(innerWidth,innerHeight); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); }
+  window.addEventListener('resize', resize); resize();
+  scene.add(new THREE.AmbientLight(0x0ea5e9, 0.5));
+  const pl = new THREE.PointLight(0x06b6d4, 2.5, 20); pl.position.set(3,3,3); scene.add(pl);
+  const pl2 = new THREE.PointLight(0x0284c7, 1.5, 15); pl2.position.set(-3,-2,2); scene.add(pl2);
+  const drops = [], geo = new THREE.SphereGeometry(1,8,8);
+  for(let i=0;i<80;i++){
+    const mat = new THREE.MeshPhongMaterial({
+      color: new THREE.Color().setHSL(0.52+Math.random()*.06, 0.9, 0.38+Math.random()*.28),
+      transparent:true, opacity: Math.random()*.38+.08, shininess:120
+    });
+    const m = new THREE.Mesh(geo,mat);
+    const s = Math.random()*.065+.015; m.scale.setScalar(s);
+    m.position.set((Math.random()-.5)*15,(Math.random()-.5)*9,(Math.random()-.5)*6-2);
+    m.userData = { vy:-(Math.random()*.005+.002), vx:(Math.random()-.5)*.002, range:4.5+Math.random()*3 };
+    scene.add(m); drops.push(m);
+  }
+  let tx=0,ty=0,cx=0,cy=0;
+  window.addEventListener('mousemove',e=>{ tx=(e.clientX/innerWidth-.5)*.7; ty=-(e.clientY/innerHeight-.5)*.45; });
+  (function animate(){
+    requestAnimationFrame(animate);
+    cx+=(tx-cx)*.03; cy+=(ty-cy)*.03;
+    camera.position.x=cx; camera.position.y=cy; camera.lookAt(scene.position);
+    drops.forEach(d=>{
+      d.position.y+=d.userData.vy; d.position.x+=d.userData.vx;
+      d.rotation.x+=.005; d.rotation.y+=.007;
+      if(d.position.y < -d.userData.range){ d.position.y=d.userData.range; d.position.x=(Math.random()-.5)*15; }
+    });
+    renderer.render(scene,camera);
+  })();
+})();
+
+/* CURSOR */
+const cur=document.getElementById('cur'), ring=document.getElementById('cur-r');
+let cx=0,cy=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY});
+(function a(){rx+=(cx-rx)*.1;ry+=(cy-ry)*.1;cur.style.left=cx+'px';cur.style.top=cy+'px';ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a)})();
+document.querySelectorAll('a,button,.scard,.ba-wrap,.rcard,.cty').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+/* SCROLL REVEALS */
+const obs = new IntersectionObserver(en=>en.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); }),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+/* COUNT UP */
+const cobs = new IntersectionObserver(en=>en.forEach(e=>{
+  if(!e.isIntersecting||e.target._done) return;
+  e.target._done=true;
+  const el=e.target, t=parseFloat(el.dataset.t), dec=el.dataset.d==='1', dur=1400, s=performance.now();
+  (function step(now){ const p=Math.min((now-s)/dur,1), ea=1-Math.pow(1-p,3); el.textContent=dec?(t*ea).toFixed(1):Math.round(t*ea); if(p<1)requestAnimationFrame(step); else el.textContent=dec?t.toFixed(1):t; })(s);
+}),{threshold:.5});
+document.querySelectorAll('.cnt').forEach(el=>cobs.observe(el));
+
+/* RING ANIMATION */
+const robs = new IntersectionObserver(en=>en.forEach(e=>{
+  if(!e.isIntersecting||e.target._done) return;
+  e.target._done=true;
+  const c=e.target, pct=parseFloat(c.dataset.pct)/100;
+  setTimeout(()=>{ c.style.strokeDashoffset = 314*(1-pct); },100);
+}),{threshold:.5});
+document.querySelectorAll('.rfill').forEach(el=>robs.observe(el));
+
+/* BEFORE / AFTER */
+const GU='https://lh3.googleusercontent.com/grass-cs/ANxoTn1qBx-PrUAZXBfHGzAlXMpHAWTvPTC_rX7yst4TbvWcpuVDe86DYosjLaB8J8mRgBJUBfhL1rK0mYL9Kt0nMTCWZXv2wK-aHN2PN8qnNLLiJOWnuKwUM68G-qoXa4Y45UgqEqwt-up23e8m=w1200-h900-p-k-no';
+const ba1a=document.getElementById('ba1a'),ba1b=document.getElementById('ba1b'),ba1l=document.getElementById('ba1l'),ba1k=document.getElementById('ba1k');
+ba1a.style.backgroundImage='url("'+GU+'")';
+ba1b.style.backgroundImage='url("'+GU+'")';
+(function(){
+  const w=document.getElementById('ba1'); let active=false;
+  function mv(x){ const r=w.getBoundingClientRect(); let p=Math.max(.02,Math.min(.98,(x-r.left)/r.width)); const pct=p*100;
+    ba1b.style.clipPath='inset(0 '+(100-pct).toFixed(2)+'% 0 0)';
+    ba1l.style.left=pct+'%'; ba1k.style.left=pct+'%'; }
+  w.addEventListener('mousedown',e=>{active=true;mv(e.clientX);e.preventDefault()});
+  w.addEventListener('touchstart',e=>{active=true;mv(e.touches[0].clientX)},{passive:true});
+  window.addEventListener('mousemove',e=>{if(active)mv(e.clientX)});
+  window.addEventListener('touchmove',e=>{if(active)mv(e.touches[0].clientX)},{passive:true});
+  window.addEventListener('mouseup',()=>active=false);
+  window.addEventListener('touchend',()=>active=false);
+})();
+
+/* HORIZONTAL DRAG SCROLL */
+const svcT=document.getElementById('svcT'); let dn=false,sx,sl;
+svcT.addEventListener('mousedown',e=>{dn=true;sx=e.pageX-svcT.offsetLeft;sl=svcT.scrollLeft});
+window.addEventListener('mouseup',()=>dn=false);
+svcT.addEventListener('mousemove',e=>{if(!dn)return;e.preventDefault();svcT.scrollLeft=sl-(e.pageX-svcT.offsetLeft-sx)});
+svcT.addEventListener('wheel',e=>{e.preventDefault();svcT.scrollLeft+=e.deltaY},{passive:false});
+
+/* MOBILE NAV */
+document.getElementById('ham').addEventListener('click',()=>{
+  const nl=document.getElementById('nl');
+  if(nl.style.display==='flex'&&nl.style.flexDirection==='column'){ nl.style.display='none'; return; }
+  Object.assign(nl.style,{display:'flex',flexDirection:'column',position:'fixed',top:'64px',left:'0',right:'0',background:'rgba(5,5,5,.97)',padding:'20px 0 28px',textAlign:'center',gap:'0',backdropFilter:'blur(20px)',borderBottom:'1px solid rgba(255,255,255,.06)',zIndex:'199'});
+});
+document.querySelectorAll('#nl a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nl').style.display='none'));
+
+/* SMOOTH SCROLL */
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href'));
+  if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+scrollY-64,behavior:'smooth'});}
+}));
+</script>
+</body>
+</html>
